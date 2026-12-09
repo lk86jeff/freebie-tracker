@@ -41,7 +41,13 @@ class CollectorScheduleTests(unittest.TestCase):
         self.assertEqual(self.state.stat().st_mode & 0o777, 0o640)
 
     def test_next_run_uses_same_digest_rules(self):
-        entry = {"success": 10_000, "attempt": 20_000}
+        entry = {"success": 10_000}
         self.assertEqual(next_run_time(entry, 720), 53_200)
-        entry = {"attempt": 20_000}
+        entry = {"success": 0, "attempt": 20_000}
         self.assertEqual(next_run_time(entry, 720), 23_600)
+
+    def test_interval_increase_does_not_postpone_pending_retry(self):
+        mark_attempt(self.state, now=20_000)
+        self.control.write_text(json.dumps({"version": 1, "interval": 10_080}))
+        self.assertTrue(due(self.control, self.state, now=23_600))
+        self.assertFalse(due(self.control, self.state, now=23_599))

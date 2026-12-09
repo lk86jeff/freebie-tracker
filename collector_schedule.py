@@ -22,7 +22,9 @@ def next_run_time(entry, interval):
     retry = entry.get("quota_retry_at")
     if retry is None and attempt is not None:
         retry = attempt + min(interval, 60) * 60
-    return max((t for t in (due, retry) if t is not None), default=None)
+    if retry is not None:
+        return retry
+    return due
 
 
 def read_json(path):
