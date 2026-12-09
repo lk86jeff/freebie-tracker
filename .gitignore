@@ -1,3 +1,11 @@
 state/
 __pycache__/
 *.pyc
+
+# Local configuration and runtime data
+.env*
+*.conf
+history/
+ai/
+ai-1min/
+notify/

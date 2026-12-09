@@ -1,0 +1,473 @@
+{
+  "about": "Source registry for freebie-tracker. type=feed sources are pulled by tracker.py. type=page sources are official program/deal pages an agent checks on a slower rhythm. type=social sources are hunting grounds read by the agent leg (never scraped blindly). wake=true means new entries from this source may wake the agent; firehose sources are diffed and stored but never wake the agent alone.",
+  "categories": [
+    "ai",
+    "gpu",
+    "cloud",
+    "vps",
+    "database",
+    "dev-tools",
+    "saas",
+    "design",
+    "education",
+    "gov-programs",
+    "games",
+    "other"
+  ],
+  "sources": [
+    {
+      "categories": [
+        "ai"
+      ],
+      "format": "json-tools",
+      "id": "baipiaoji",
+      "name": "Baipiaoji limits.json",
+      "notes": "Machine-readable list of AI free quotas. Only lists entries traceable to official provider sources.",
+      "region": "cn",
+      "tier": "curated",
+      "type": "feed",
+      "url": "https://baipiaoji.com/limits.json",
+      "wake": true
+    },
+    {
+      "categories": [
+        "ai"
+      ],
+      "format": "md-table",
+      "id": "lanmao",
+      "item_url_pattern": "https://lanmao\\.ai/zh/o/[a-z0-9\\-]+/?",
+      "name": "Lanmao offers list",
+      "notes": "341+ AI free-quota offers, claimed manually verified with dates and claim thresholds, updated daily. Many entries are China-shaped or real-name walled; the safety filter decides.",
+      "region": "cn",
+      "tier": "curated",
+      "type": "feed",
+      "url": "https://lanmao.ai/zh/offers.md",
+      "wake": true
+    },
+    {
+      "categories": [
+        "ai",
+        "saas"
+      ],
+      "format": "rss",
+      "id": "jidan",
+      "name": "Jidan credit list RSS",
+      "notes": "Curated free-credit postings.",
+      "region": "cn",
+      "tier": "curated",
+      "type": "feed",
+      "url": "https://jidan.si/rss.xml",
+      "wake": true
+    },
+    {
+      "categories": [
+        "ai",
+        "vps",
+        "saas"
+      ],
+      "format": "jina-linuxdo",
+      "id": "linuxdo",
+      "name": "LINUX DO welfare section",
+      "notes": "The welfare (freebie) section of the LINUX DO community, read through the Jina reader. High signal for China-side giveaways, credits and trials.",
+      "region": "cn",
+      "tier": "forum",
+      "type": "feed",
+      "url": "https://r.jina.ai/https://linux.do/c/welfare/36.rss",
+      "wake": true
+    },
+    {
+      "categories": [
+        "saas",
+        "ai",
+        "vps"
+      ],
+      "format": "rss",
+      "id": "v2ex",
+      "name": "V2EX promotions feed",
+      "notes": "Promotions board of V2EX. Mixed quality; relays and resales fail the filter.",
+      "region": "cn",
+      "tier": "forum",
+      "type": "feed",
+      "url": "https://www.v2ex.com/feed/promotions.xml",
+      "wake": true
+    },
+    {
+      "categories": [
+        "vps",
+        "cloud"
+      ],
+      "format": "rss",
+      "id": "lowendtalk",
+      "name": "LowEndTalk offers board",
+      "notes": "The Western hosting community's offers category. Provider giveaways surface here (a 100x free VPS for a year giveaway by RackNerd/AdminBolt was caught from this community). Feed carries the latest 100 offer threads.",
+      "region": "global",
+      "tier": "forum",
+      "type": "feed",
+      "url": "https://lowendtalk.com/categories/offers/feed.rss",
+      "wake": true
+    },
+    {
+      "categories": [
+        "vps",
+        "cloud"
+      ],
+      "format": "rss",
+      "id": "lowendspirit",
+      "name": "LowEndSpirit free offers feed",
+      "notes": "Sister community of LowEndTalk; this feed is restricted to the Free Offers and Stuff category, so it is the cleanest free-VPS signal outside the curated lists (free NAT VPS trials without a card, free hosting, community free VPS programs). Some offers are gated by forum participation (account age, post count) and a few threads are long-lived pinned offers; the feed itself is low volume, so it may wake.",
+      "region": "global",
+      "tier": "forum",
+      "type": "feed",
+      "url": "https://lowendspirit.com/categories/free-offers-and-stuff/feed.rss",
+      "wake": true
+    },
+    {
+      "categories": [
+        "vps",
+        "cloud"
+      ],
+      "format": "rss",
+      "id": "nodeseek",
+      "name": "NodeSeek RSS",
+      "notes": "Hosting/VPS community firehose. Mostly marketplace chatter; read on wake by other sources, never a wake trigger by itself.",
+      "region": "cn",
+      "tier": "firehose",
+      "type": "feed",
+      "url": "https://rss.nodeseek.com/",
+      "wake": false
+    },
+    {
+      "categories": [
+        "saas",
+        "dev-tools"
+      ],
+      "format": "rss",
+      "id": "appinn",
+      "name": "Appinn feed",
+      "notes": "Chinese software deals and freebie blog.",
+      "region": "cn",
+      "tier": "firehose",
+      "type": "feed",
+      "url": "https://www.appinn.com/feed/",
+      "wake": false
+    },
+    {
+      "categories": [
+        "saas",
+        "dev-tools"
+      ],
+      "format": "rss",
+      "id": "ghxi",
+      "name": "GuoHuangXi (ghxi.com) feed",
+      "notes": "Chinese software freebies and license giveaways.",
+      "region": "cn",
+      "tier": "firehose",
+      "type": "feed",
+      "url": "https://www.ghxi.com/feed",
+      "wake": false
+    },
+    {
+      "categories": [
+        "saas",
+        "design"
+      ],
+      "format": "rss",
+      "id": "iplaysoft",
+      "name": "iPlaySoft feed",
+      "notes": "Chinese software discovery blog with frequent free offers.",
+      "region": "cn",
+      "tier": "firehose",
+      "type": "feed",
+      "url": "https://www.iplaysoft.com/feed",
+      "wake": false
+    },
+    {
+      "categories": [
+        "vps",
+        "cloud"
+      ],
+      "format": "rss",
+      "id": "lowendbox",
+      "name": "LowEndBox offers blog",
+      "notes": "Editorial sibling of the LowEndTalk forum: provider offers and giveaways curated by editors (a RackNerd bonus-code giveaway drop was visible at adoption). Mostly paid cheap deals rather than freebies, so it is firehose class: diffed and stored, read on wake, never a wake trigger by itself.",
+      "region": "global",
+      "tier": "firehose",
+      "type": "feed",
+      "url": "https://lowendbox.com/feed",
+      "wake": false
+    },
+    {
+      "categories": [
+        "ai"
+      ],
+      "id": "aihot",
+      "name": "AIHot free tokens page",
+      "notes": "Curated AI free-token page. No stable machine structure, so the agent reads it on wake; content largely overlaps lanmao and baipiaoji.",
+      "region": "cn",
+      "tier": "curated",
+      "type": "page",
+      "url": "https://aihot.news/free-tokens",
+      "wake": false
+    },
+    {
+      "categories": [
+        "cloud",
+        "database",
+        "dev-tools",
+        "ai",
+        "saas"
+      ],
+      "format": "md-list",
+      "id": "free-for-dev",
+      "name": "free-for.dev list",
+      "notes": "The classic community list of free tiers for developers. Entries inherit a category from the section they sit in. Changes here usually mean a free tier appeared, changed, or died.",
+      "region": "global",
+      "tier": "curated",
+      "type": "feed",
+      "url": "https://raw.githubusercontent.com/ripienaar/free-for-dev/master/README.md",
+      "wake": true
+    },
+    {
+      "categories": [
+        "ai"
+      ],
+      "format": "md-table",
+      "id": "free-ai-apis",
+      "name": "free-ai-apis list (OuterSpacee)",
+      "notes": "Companion to free-for.dev for AI APIs: 100+ official free APIs in 15 categories with explicit free-tier and auth columns and a stated no-credit-card principle. Entries are keyed by their full URL; under the earlier last-segment keys it parsed to 84 entries at adoption. Starts as firehose: its update rhythm is slower than free-for-dev, and the agent reads it on wake.",
+      "region": "global",
+      "tier": "firehose",
+      "type": "feed",
+      "url": "https://raw.githubusercontent.com/OuterSpacee/free-ai-apis/main/README.md",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs",
+        "ai",
+        "saas"
+      ],
+      "format": "rss",
+      "id": "geeknews",
+      "name": "GeekNews (news.hada.io)",
+      "notes": "Korean developer news aggregator. Korean government support programs, AI subsidy calls and startup credits surface here early.",
+      "region": "kr",
+      "tier": "forum",
+      "type": "feed",
+      "url": "https://news.hada.io/rss/news",
+      "wake": true
+    },
+    {
+      "categories": [
+        "gov-programs",
+        "ai"
+      ],
+      "id": "kr-ai-voucher",
+      "name": "NIPA AI Voucher Programme (MSIT)",
+      "notes": "Korea's flagship AI subsidy: vouchers up to KRW 200M for SMEs and mid-sized firms to adopt AI solutions, government covers up to 80 percent. Annual call, typically announced Feb-Mar, applied through NIPA with a supplier consortium. Related tracks: AX One-Stop Voucher (AI + cloud + data), Data Voucher, K-Cloud project GPU support.",
+      "region": "kr",
+      "tier": "program",
+      "type": "page",
+      "url": "https://www.nipa.kr",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs"
+      ],
+      "id": "kr-kstartup",
+      "name": "K-Startup portal",
+      "notes": "Single registration portal for Korean government startup programs (Ministry of SMEs and Startups). Includes the K-Startup Grand Challenge, which is open to foreign teams.",
+      "region": "kr",
+      "tier": "program",
+      "type": "page",
+      "url": "https://www.k-startup.go.kr",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs"
+      ],
+      "id": "kr-bizinfo",
+      "name": "Bizinfo (government support aggregator)",
+      "notes": "Aggregates Korean government support program announcements across ministries. The page an agent checks when a Korean subsidy call is rumored.",
+      "region": "kr",
+      "tier": "program",
+      "type": "page",
+      "url": "https://www.bizinfo.go.kr",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs",
+        "gpu",
+        "ai"
+      ],
+      "id": "in-indiaai",
+      "name": "IndiaAI Mission",
+      "notes": "India's national AI mission. Its compute pillar gives subsidized GPU cloud through 14 government-empanelled providers (38,000+ GPUs; MeitY reports average subsidized tariffs around ₹65 per GPU hour). Stated open to startups, researchers, academia and government bodies via the IndiaAI Compute Portal (compute.indiaai.gov.in); official documents opened do not mention foreign entities, so treat as India-ecosystem only until verified otherwise. Watch: new provider empanelments, tariff updates, capacity expansions.",
+      "region": "in",
+      "tier": "program",
+      "type": "page",
+      "url": "https://indiaai.gov.in",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs"
+      ],
+      "id": "jp-jstartup",
+      "name": "J-Startup (METI)",
+      "notes": "METI's selective startup certification, not a cash grant: logo rights, promotion, minister-led overseas missions, exhibition support, preferential handling in support measures, large-company matching and regulatory-sandbox access, for roughly 200 firms picked from a pool of about 10,000. Historically nomination-only (designated VCs and accelerators propose candidates); round 6 in 2026 added an open application track (21 Oct to 13 Nov 2026, results Feb 2027). Foreign companies as defined by Japan's Companies Act are explicitly excluded. Watch: METI press releases opening each round.",
+      "region": "jp",
+      "tier": "program",
+      "type": "page",
+      "url": "https://www.j-startup.go.jp",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs",
+        "gpu",
+        "ai"
+      ],
+      "id": "eu-eurohpc",
+      "name": "EuroHPC JU access calls",
+      "notes": "Free compute allocations on EU AI Factories supercomputers via the AI for Industrial Innovation modes: Playground (small, rolling, decided in about 2 working days), Fast Lane (up to 50,000 GPU hours) and Large Scale (over 50,000 GPU hours, allocations up to 1 year, two cut-offs per month). Apply at access.eurohpc-ju.europa.eu. Free eligibility requires establishment in an EU member state, a EuroHPC Participating State or a Horizon 2020 associated country (list includes the UK, Switzerland, Norway, Israel, Türkiye); entities outside that list cannot take the EU-funded share. Watch: call status, Large Scale cut-off dates, system availability notices.",
+      "region": "eu",
+      "tier": "program",
+      "type": "page",
+      "url": "https://www.eurohpc-ju.europa.eu",
+      "wake": false
+    },
+    {
+      "categories": [
+        "gov-programs",
+        "ai",
+        "education"
+      ],
+      "id": "sg-aisg",
+      "name": "AI Singapore programmes",
+      "notes": "Singapore's national AI programme. 100 Experiments (100E): co-funding up to SGD 150,000 per project while AISG's own AI Engineering Hub team builds and deploys an AI MVP with the sponsoring organisation over about 6 months; sponsors match with cash and in-kind contributions, and a 3-month POC track also exists. AI Apprenticeship Programme (AIAP): full-time 6 or 9 month apprenticeships with a SGD 4,000/month stipend in roughly twice-yearly batches, restricted to Singapore citizens; PRs and foreigners are not eligible. Watch: AIAP batch openings and deadlines at aiap.sg, 100E track changes.",
+      "region": "sg",
+      "tier": "program",
+      "type": "page",
+      "url": "https://aisingapore.org",
+      "wake": false
+    },
+    {
+      "categories": [
+        "cloud",
+        "gpu"
+      ],
+      "id": "global-activate",
+      "name": "AWS Activate",
+      "notes": "Startup cloud credits. Application-gated and card-gated: reference only for owners who can pass verification; the safety filter marks it gated.",
+      "region": "global",
+      "tier": "program",
+      "type": "page",
+      "url": "https://aws.amazon.com/activate/",
+      "wake": false
+    },
+    {
+      "categories": [
+        "cloud",
+        "ai"
+      ],
+      "id": "global-gcp-startups",
+      "name": "Google Cloud for Startups",
+      "notes": "Startup credits including AI-first tiers. Card verification required: gated reference only.",
+      "region": "global",
+      "tier": "program",
+      "type": "page",
+      "url": "https://cloud.google.com/startup",
+      "wake": false
+    },
+    {
+      "categories": [
+        "cloud",
+        "ai"
+      ],
+      "id": "global-ms-startups",
+      "name": "Microsoft for Startups",
+      "notes": "Founders Hub credits for Azure and AI services. Application-based: gated reference only.",
+      "region": "global",
+      "tier": "program",
+      "type": "page",
+      "url": "https://www.microsoft.com/en-us/startups",
+      "wake": false
+    },
+    {
+      "categories": [
+        "education",
+        "dev-tools",
+        "cloud"
+      ],
+      "id": "global-student-pack",
+      "name": "GitHub Student Developer Pack",
+      "notes": "Large bundle of free tiers for verified students. New partner offers appear here first; worth an agent page check each cycle.",
+      "region": "global",
+      "tier": "program",
+      "type": "page",
+      "url": "https://education.github.com/pack",
+      "wake": false
+    },
+    {
+      "accounts": [
+        "gaoyy9",
+        "shenghouxuyao",
+        "wlzh",
+        "mingzi206",
+        "iwishuagain",
+        "ounce_online",
+        "Ylj158852",
+        "Leo_zhang2018",
+        "wei_xiao65473",
+        "vincent_ddup",
+        "Aisiverto",
+        "404jsh",
+        "okapi_fukugyo",
+        "yedabinbinah",
+        "hodu382759",
+        "hanghuang_",
+        "zhanx888"
+      ],
+      "categories": [
+        "ai",
+        "cloud",
+        "vps",
+        "gpu"
+      ],
+      "id": "social-x-hunters",
+      "name": "X freebie hunter accounts",
+      "notes": "Accounts that habitually post free tiers, credits and giveaways. zhanx888 is a gray source (some content is bait): apply the strictest filter. X cannot be pulled by machine without the paid API or a logged-in session; the agent reads these on wake, with the owner's permission.",
+      "platform": "x",
+      "region": "cn",
+      "tier": "social",
+      "type": "social",
+      "wake": false
+    },
+    {
+      "categories": [
+        "vps",
+        "cloud"
+      ],
+      "groups": [
+        "diendanservervpscloudvn",
+        "congdongvpsvietnamm",
+        "vpskhongngon",
+        "cloudzone",
+        "vpsttt"
+      ],
+      "id": "social-fb-vps-vn",
+      "name": "Vietnamese VPS community groups (Facebook)",
+      "notes": "Provider giveaways surface here first (a first-come-first-served VPS giveaway by InterData was found in diendanservervpscloudvn). Public code drops are usually gone within hours, so latency matters.",
+      "platform": "facebook",
+      "region": "vn",
+      "tier": "social",
+      "type": "social",
+      "wake": false
+    }
+  ],
+  "version": 1
+}

@@ -25,6 +25,10 @@ English | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Bahasa 
 
 Built to be run by an agent on behalf of its owner: the machine half is dumb and cheap (pure Python standard library, no API keys, no LLM calls), the judgment half is the agent's. The agent verifies candidates against official provider pages, applies the owner's safety filter, and reports what is actually worth claiming.
 
+## Fork additions
+
+The upstream collector and its default sources are unchanged. This fork adds a separate deployment source list, optional AI filtering, Telegram notifications, and a count-only dashboard export. See [部署與離線驗證](docs/deployment.md).
+
 ## Why
 
 Free tiers, AI credits, GPU subsidies and giveaway codes are scattered across curated lists in China, startup communities in Korea, developer lists in the West, and social posts that vanish in hours. A human cannot watch all of it. An agent can, if the watching itself costs almost nothing and the agent only spends attention when the diff is non-empty.
