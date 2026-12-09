@@ -71,6 +71,7 @@ class DeploymentTests(unittest.TestCase):
             stub.write_text(
                 '#!/bin/sh\nprintf "%s\n" "$*" >> "$CALLS"\n'
                 'if [ "$1" = "collector_schedule.py" ] && [ "$2" = "check" ]; then exit "${SCHEDULE_RC:-0}"; fi\n'
+                'if [ "$1" = "collector_schedule.py" ] && [ "$2" = "collection-ok" ]; then exit "${COLLECTION_RC:-0}"; fi\n'
             )
             stub.chmod(0o700)
             calls = sandbox / "calls"
@@ -82,10 +83,18 @@ class DeploymentTests(unittest.TestCase):
             base_env = {"PATH": f"{bindir}{os.pathsep}{os.defpath}", "CALLS": str(calls),
                         "FREEBIE_SCHEDULE_CONTROL": str(sandbox / "control.json"),
                         "FREEBIE_SCHEDULE_STATE": str(sandbox / "state.json")}
-            for rc, expected in [(1, ["collector_schedule.py"]), (0, ["collector_schedule.py"] * 2 + ["tracker.py", "collector_schedule.py"])]:
-                with self.subTest(rc=rc):
+            cases = [
+                ({"SCHEDULE_RC": "1"}, ["collector_schedule.py"], False),
+                ({"SCHEDULE_RC": "0", "COLLECTION_RC": "0"},
+                 ["collector_schedule.py"] * 2 + ["tracker.py"] + ["collector_schedule.py"] * 2, False),
+                ({"SCHEDULE_RC": "0", "COLLECTION_RC": "1"},
+                 ["collector_schedule.py"] * 2 + ["tracker.py", "collector_schedule.py"], True),
+            ]
+            for extra_env, expected, warning in cases:
+                with self.subTest(extra_env=extra_env):
                     calls.write_text("")
-                    result = subprocess.run([shell, str(wrapper)], env={**base_env, "SCHEDULE_RC": str(rc)},
+                    result = subprocess.run([shell, str(wrapper)], env={**base_env, **extra_env},
                                             capture_output=True, text=True, timeout=10)
                     self.assertEqual(result.returncode, 0)
                     self.assertEqual([row.split()[0] for row in calls.read_text().splitlines()], expected)
+                    self.assertEqual("no successful sources" in result.stderr, warning)

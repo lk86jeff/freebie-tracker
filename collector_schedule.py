@@ -55,6 +55,15 @@ def write_json(path, data):
         Path(tmp).unlink(missing_ok=True)
 
 
+def collection_ok(last_run_path):
+    summary = read_json(last_run_path)
+    sources_ok = summary.get("sources_ok")
+    sources_failed = summary.get("sources_failed")
+    if type(sources_ok) is not int:
+        return False
+    return sources_ok > 0 or not sources_failed
+
+
 def valid_interval(value):
     return type(value) is int and MIN_INTERVAL <= value <= MAX_INTERVAL
 
@@ -80,12 +89,15 @@ def mark_success(state_path, now=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("check", "mark-attempt", "mark-success"))
+    parser.add_argument("command", choices=("check", "mark-attempt", "mark-success", "collection-ok"))
     parser.add_argument("--control", default="/var/lib/freebie-tracker/collector-control.json")
     parser.add_argument("--state", default=DEFAULT_STATE)
+    parser.add_argument("--last-run", default="/var/lib/freebie-tracker/state/last-run.json")
     args = parser.parse_args()
     if args.command == "check":
         raise SystemExit(0 if due(args.control, args.state) else 1)
+    if args.command == "collection-ok":
+        raise SystemExit(0 if collection_ok(args.last_run) else 1)
     if args.command == "mark-attempt":
         mark_attempt(args.state)
     else:

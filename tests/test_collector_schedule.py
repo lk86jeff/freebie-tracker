@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from collector_schedule import due, mark_attempt, mark_success, next_run_time
+from collector_schedule import collection_ok, due, mark_attempt, mark_success, next_run_time
 
 
 class CollectorScheduleTests(unittest.TestCase):
@@ -35,6 +35,17 @@ class CollectorScheduleTests(unittest.TestCase):
         self.assertFalse(due(self.control, self.state, now=48199))
         self.assertTrue(due(self.control, self.state, now=48200))
         self.assertNotIn("attempt", json.loads(self.state.read_text()))
+
+
+
+    def test_total_source_failure_does_not_count_as_collection_success(self):
+        last_run = self.state.parent / "last-run.json"
+        last_run.write_text(json.dumps({"sources_ok": 0, "sources_failed": ["a", "b"]}))
+        self.assertFalse(collection_ok(last_run))
+        last_run.write_text(json.dumps({"sources_ok": 1, "sources_failed": ["a", "b"]}))
+        self.assertTrue(collection_ok(last_run))
+        last_run.write_text(json.dumps({"sources_ok": 0, "sources_failed": []}))
+        self.assertTrue(collection_ok(last_run))
 
     def test_state_file_is_group_readable(self):
         mark_success(self.state, now=5000)

@@ -28,5 +28,10 @@ if [ -n "${FREEBIE_STATUS_OUTPUT:-}" ]; then
 fi
 find /var/lib/freebie-tracker/history -type f -name '*.json' -mtime +30 -delete
 if [ -n "${FREEBIE_SCHEDULE_CONTROL:-}" ]; then
-    python3 collector_schedule.py mark-success --state "$schedule_state"
+    if python3 collector_schedule.py collection-ok --last-run /var/lib/freebie-tracker/state/last-run.json; then
+        python3 collector_schedule.py mark-success --state "$schedule_state"
+    else
+        printf '%s
+' 'Freebie collection had no successful sources; keeping the retry schedule.' >&2
+    fi
 fi
