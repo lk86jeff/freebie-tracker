@@ -51,8 +51,7 @@ class DeploymentTests(unittest.TestCase):
                                             capture_output=True, text=True, timeout=10)
                     logged = calls.read_text().splitlines()
                     self.assertEqual([row.split()[0] for row in logged],
-                                     ["tracker.py"] + (["export_status.py"] if enabled else [])
-                                     + ["ai_filter.py", "notify.py", "ai_filter.py"])
+                                     ["tracker.py"] + (["export_status.py"] if enabled else []))
                     self.assertIn("--sources sources.deployment.json", logged[0])
                     if enabled:
                         self.assertIn("--group-readable", logged[1])

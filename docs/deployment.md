@@ -16,21 +16,20 @@ sh -n run-tracker.sh
 
 ## 線上作業
 
-`run-tracker.sh` 是 Linux 排程使用的入口，假設程式在 `/opt/freebie-tracker`，執行狀態在 `/var/lib/freebie-tracker`。其行為包括抓取、清除逾 30 天差異紀錄、AI 篩選與 Telegram 通知。**不要拿它當本機測試**：即使開了通知 dry-run，仍可能呼叫 AI。正式搬遷時沿用既有排程和狀態，只切換一套，避免重複推播。
+`run-tracker.sh` 是 Linux 排程使用的入口，假設程式在 `/opt/freebie-tracker`，執行狀態在 `/var/lib/freebie-tracker`。其行為只包括抓取、保存本次差異到 `history/`、清除逾 30 天差異紀錄，以及選用的收集統計匯出。AI 篩選、備援與 Telegram 通知已集中到 tg-group-digest 面板和 worker；此 repo 不再呼叫 OpenRouter、1min.AI 或 Telegram。正式搬遷時沿用既有排程和狀態，只切換一套，避免重複處理。
 
-- `ai_filter.py`：原有 OpenRouter 主路線、1min.AI 備援及獨立 1min.AI 對照。
-- `notify.py`：既有篩選結果的整理、去重和 Telegram 推播。
-- 由排程的服務環境提供 `OPENROUTER_API_KEY`、`ONEMINAI_API_KEY`、`TG_BOT_TOKEN`、`TG_CHAT_ID` 等所需變數。不要提交環境檔、憑證、通知對象或執行歷史。
+- `history/` 內的時間戳 JSON 是交給 tg-group-digest 中央 AI worker 的輸入。若兩個服務使用不同帳號，請用專用群組與 setgid 交接目錄，並設 `FREEBIE_DIFF_GROUP_READABLE=1` 讓差異檔為 `0640`。
+- 不要提交環境檔、憑證、通知對象或執行歷史。
 
 ## 選用：匯出抓取狀態
 
-設定 `FREEBIE_STATUS_OUTPUT` 後，wrapper 會在本次抓取差異存檔後寫出 JSON。未設定時行為不變；匯出失敗會保留既有快照，不阻斷篩選或通知。也可用**合成差異檔**手動測試：
+設定 `FREEBIE_STATUS_OUTPUT` 後，wrapper 會在本次抓取差異存檔後寫出 JSON。未設定時行為不變；匯出失敗會保留既有快照，不阻斷收集或中央 AI 處理。也可用**合成差異檔**手動測試：
 
 ```sh
 python3 export_status.py --diff /path/to/fixture-diff.json --output /path/to/freebie-status.json
 ```
 
-輸出目錄須先存在，由服務帳號控制。檔案預設為 `0600`。若日報 Web 與 Freebie 使用不同帳號，可用專用群組與 setgid 交接目錄（例如 `2750`），並設 `FREEBIE_STATUS_GROUP_READABLE=1`，手動匯出則加 `--group-readable`，檔案會是 `0640`。只交付這份 JSON，不共享原始差異、狀態目錄或環境檔。日報 Web 的 `TG_DIGEST_FREEBIE_STATUS` 可指向輸出檔的絕對路徑。
+輸出目錄須先存在，由服務帳號控制。檔案預設為 `0600`。若日報 Web 與 Freebie 使用不同帳號，可用專用群組與 setgid 交接目錄（例如 `2750`），並設 `FREEBIE_STATUS_GROUP_READABLE=1`，手動匯出則加 `--group-readable`，檔案會是 `0640`。這份 JSON 只供面板顯示收集器健康狀態；中央 AI 需要的是 `history/` 的時間戳差異檔，不是這份統計。日報 Web 的 `TG_DIGEST_FREEBIE_STATUS` 可指向輸出檔的絕對路徑。
 
 ```json
 {"generated_at":"2026-12-09T08:00:00Z","status":"partial","counts":{"new":2,"changed":1,"removed":0,"errors":1}}

@@ -6,6 +6,3 @@ __pycache__/
 .env*
 *.conf
 history/
-ai/
-ai-1min/
-notify/
