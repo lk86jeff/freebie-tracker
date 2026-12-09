@@ -27,7 +27,7 @@ Built to be run by an agent on behalf of its owner: the machine half is dumb and
 
 ## Fork additions
 
-The upstream collector and its default sources are unchanged. This fork adds a separate deployment source list and a count-only dashboard export. AI filtering and Telegram notification are centralized in the tg-group-digest deployment, which reads this collector's diff history. See [部署與離線驗證](docs/deployment.md).
+The upstream collector and its default sources are unchanged. This fork adds a separate deployment source list, centrally controlled fetch scheduling, and a count-only dashboard export. AI filtering, scheduling policy and Telegram notification are centralized in the tg-group-digest deployment, which reads this collector's diff history. See [部署與離線驗證](docs/deployment.md).
 
 ## Why
 

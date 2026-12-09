@@ -1,0 +1,16 @@
+[Unit]
+Description=Freebie Tracker source polling
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/freebie-tracker/run-tracker.sh
+User=freebie-tracker
+Group=freebie-tracker
+Environment=FREEBIE_SCHEDULE_CONTROL=/var/lib/freebie-tracker/collector-control.json
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/freebie-tracker
