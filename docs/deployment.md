@@ -29,7 +29,7 @@ sh -n run-tracker.sh
 {"version": 1, "interval": 720, "updated_at": 1796800000.0}
 ```
 
-收集器自己的 attempt／success 寫在 `FREEBIE_SCHEDULE_STATE`（預設 `/var/lib/freebie-tracker/collector-state.json`），與控制檔分開，避免兩個服務同時寫同一個檔案。第一次沒有 state 時視為到期；成功後等 `interval` 分鐘；失敗保留 `attempt`，最多等 60 分鐘重試。這個規則與 tg-group-digest 的群組摘要排程相同。控制檔或 state 檔不含憑證，都用原子取代寫入並設為 `0640`，供跨帳號面板狀態顯示。
+收集器自己的 attempt／success 寫在 `FREEBIE_SCHEDULE_STATE`（預設 `/var/lib/freebie-tracker/collector-state.json`），與控制檔分開，避免兩個服務同時寫同一個檔案。第一次沒有 state 時視為到期；成功後等 `interval` 分鐘；失敗保留 `attempt`，最多等 60 分鐘重試；即使 tracker 為了保留錯誤 diff 而以 0 結束，只要全部來源都失敗也不算成功。這個規則與 tg-group-digest 的群組摘要排程相同。控制檔或 state 檔不含憑證，都用原子取代寫入並設為 `0640`，供跨帳號面板狀態顯示。
 
 中央排程版本的 systemd 安裝方式：
 
